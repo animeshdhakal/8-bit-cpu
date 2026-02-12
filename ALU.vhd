@@ -9,7 +9,8 @@ entity ALU is
     InputB : in std_logic_vector(7 downto 0);
     OutputEnable : in std_logic;
     Output : out std_logic_vector(7 downto 0);
-    CarryOut : out std_logic
+    CarryOut : out std_logic;
+    ZeroFlag : out std_logic
   );
 end entity;
 
@@ -29,5 +30,6 @@ begin
 
   Output <= std_logic_vector(Result(7 downto 0)) when OutputEnable = '1' else (others => 'Z');
   CarryOut <= std_logic(Result(8));
+  ZeroFlag <= '1' when Result = (others => '0') else '1';
 end architecture;
 
