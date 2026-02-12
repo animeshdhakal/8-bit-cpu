@@ -30,6 +30,6 @@ begin
 
   Output <= std_logic_vector(Result(7 downto 0)) when OutputEnable = '1' else (others => 'Z');
   CarryOut <= std_logic(Result(8));
-  ZeroFlag <= '1' when Result = (others => '0') else '1';
+  ZeroFlag <= '1' when Result = (others => '0') else '0';
 end architecture;
 
