@@ -1,21 +1,24 @@
-SOURCES = Testbench.vhd
+SOURCES = ALU.vhd DataRegister.vhd Memory.vhd ProgramCounter.vhd MemoryAddressRegister.vhd ControlUnit.vhd InstructionRegister.vhd CPU.vhd Testbench.vhd 
 SIM_TOP = Testbench
+BUILD_DIR = build
 
 all: run
 
-analyze:
-	ghdl -a --std=08 $(SOURCES)
+$(BUILD_DIR):
+	mkdir -p $(BUILD_DIR)
+
+analyze: $(BUILD_DIR)
+	ghdl -a --std=08 --workdir=$(BUILD_DIR) $(SOURCES)
 
 elaborate: analyze
-	ghdl -e --std=08 $(SIM_TOP)
+	ghdl -e --std=08 --workdir=$(BUILD_DIR) -o $(BUILD_DIR)/testbench $(SIM_TOP)
 
 run: elaborate
-	ghdl -r --std=08 $(SIM_TOP) --vcd=wave.vcd --stop-time=100ns
+	$(BUILD_DIR)/testbench --vcd=$(BUILD_DIR)/wave.vcd --stop-time=500ns
 
 view: run
-	gtkwave wave.vcd
+	gtkwave $(BUILD_DIR)/wave.vcd
 
 clean:
-	ghdl --clean
-	rm -f wave.vcd
-	rm -f work-obj93.cf
+	ghdl --clean --workdir=$(BUILD_DIR)
+	rm -rf $(BUILD_DIR)

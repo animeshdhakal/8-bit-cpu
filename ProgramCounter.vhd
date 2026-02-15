@@ -7,9 +7,10 @@ entity ProgramCounter is
     Clock : in std_logic;
     Reset : in std_logic;
     Enable : in std_logic;
+    OutputEnable : in std_logic;
     Load : in std_logic;
     Input : in std_logic_vector(3 downto 0);
-    Output : out std_logic(3 downto 0)
+    Output : out std_logic_vector(3 downto 0)
   );
 end entity;
 
@@ -30,5 +31,5 @@ begin
     end if;
   end process;
 
-  Output <= std_logic_vector(Count);
+  Output <= std_logic_vector(Count) when OutputEnable = '1' else (others => 'Z');
 end architecture;

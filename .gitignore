@@ -1,0 +1,7 @@
+# GHDL artifacts
+build/
+*.o
+e~*.o
+work-obj*.cf
+wave.vcd
+testbench

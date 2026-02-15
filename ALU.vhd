@@ -21,15 +21,15 @@ begin
   process(Sum, InputA, InputB) is
   begin
     if Sum = '1' then
-      Result <= unsigned(InputA) + unsigned(InputB);
+      Result <= resize(unsigned(InputA), 9) + resize(unsigned(InputB), 9);
     else
-      Result <= unsigned(InputA) - unsigned(InputB);
+      Result <= resize(unsigned(InputA), 9) - resize(unsigned(InputB), 9);
     end if;
   end process;
 
 
   Output <= std_logic_vector(Result(7 downto 0)) when OutputEnable = '1' else (others => 'Z');
   CarryOut <= std_logic(Result(8));
-  ZeroFlag <= '1' when Result = (others => '0') else '0';
+  ZeroFlag <= '1' when Result = 0 else '0';
 end architecture;
 

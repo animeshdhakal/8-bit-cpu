@@ -6,10 +6,9 @@ entity MemoryAddressRegister is
   port (
     Clock : in std_logic;
     Reset : in std_logic;
-    OutputEnable : in std_logic;
     Load : in std_logic;
     Input : in std_logic_vector(3 downto 0);
-    Output : out std_logic(3 downto 0);
+    Output : out std_logic_vector(3 downto 0)
   );
 end entity;
 
@@ -29,5 +28,5 @@ begin
   end process;
 
 
-  Output <= StoredValue when OutputEnable = '1' else (others => 'Z');
+  Output <= StoredValue;
 end architecture;
